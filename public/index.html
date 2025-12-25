@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1> Notes App</h1>
+      <p>Manage your notes easily</p>
+    </header>
+
+    <!-- Search & Add Section -->
+    <div class="actions">
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search notes..."
+        >
+        <button id="searchBtn">Search</button>
+        <button id="clearSearchBtn" class="secondary">Clear</button>
+      </div>
+      <button id="addNoteBtn" class="add-btn">+ Add Note</button>
+    </div>
+
+    <!-- Notes List -->
+    <div id="notesList" class="notes-list">
+        <!-- Space for insterted note -->
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="pagination">
+      <!-- Space for pagination button -->
+    </div>
+
+    <!-- Modal for Create/Edit -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add Note</h2>
+          <button id="closeModal" class="close-btn">&times;</button>
+        </div>
+        <form id="noteForm">
+          <div class="form-group">
+            <label for="noteTitle">Title</label>
+            <input 
+              type="text" 
+              id="noteTitle" 
+              placeholder="Enter note title"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="noteContent">Content</label>
+            <textarea 
+              id="noteContent" 
+              placeholder="Enter note content"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+            <button type="submit" id="submitBtn">Save Note</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <h2>Delete Note?</h2>
+        <p>Are you sure you want to delete this note? This action cannot be undone.</p>
+        <div class="form-actions">
+          <button id="cancelDeleteBtn" class="secondary">Cancel</button>
+          <button id="confirmDeleteBtn" class="danger">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
